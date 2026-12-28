@@ -1,0 +1,45 @@
+name: OfflineSync
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: offlinesync
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: local-ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LAB_PG_DSN: host=127.0.0.1 port=5432 dbname=offlinesync user=lab password=local-ci connect_timeout=5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y libpq-dev
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j 2
+      - run: ctest --test-dir build --output-on-failure
+      - run: npm ci --prefix web && npm run build --prefix web
+      - name: Exercise live admission storage, browser gates and the integrated native lab
+        env:
+          BROWSER_EXECUTABLE: /usr/bin/google-chrome
+        run: LAB_EXECUTABLE="$PWD/build/offline-sync" node --experimental-wasm-exnref --no-warnings --test web/live-store.test.mjs web/live-http.test.mjs web/live.test.mjs
+      - name: Test HTTP routes and replay in a fresh process
+        run: |
+          build/offline-sync serve > /tmp/lab-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/samples/online > /dev/null
+          npm --prefix web run test:api
+          BROWSER_EXECUTABLE=/usr/bin/google-chrome node --test web/browser.test.mjs
+          build/offline-sync run scenarios/double_entry.json --out /tmp/incident.json
+          build/offline-sync replay /tmp/incident.json --out /tmp/replay.json
+          cmp /tmp/incident.json /tmp/replay.json
+          build/offline-sync reduce scenarios/double_entry.json --out /tmp/reduced
+          build/offline-sync replay /tmp/reduced/fixture.json --json
+          build/offline-sync compare scenarios/availability.json

@@ -39,6 +39,8 @@ ctest --test-dir build -C Release --output-on-failure
 
 The live transaction rules and offline decision policy are C++ compiled to WebAssembly. Their runtime modules ship in `live/modules`. The simulator also builds as a native executable. Run `build/offline-sync compare scenarios/double_entry.json` to see how the three policies handle one ticket presented at two disconnected gates. With the Visual Studio generator, the executable is `build\Release\offline-sync.exe`.
 
+GitHub Actions exercises the native simulator, PostgreSQL concurrency, HTTP routes and Chrome browser workflows for both admissions and pickup. [CI workflow](.github/workflows/ci.yml)
+
 ## License
 
 The project's original code is available under the MIT License. Bundled components retain their respective notices. [MIT License](LICENSE) · [Third-party notices](third-party/)
