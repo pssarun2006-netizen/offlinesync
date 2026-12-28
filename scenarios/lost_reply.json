@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "lost_reply",
+  "devices": [
+    "A",
+    "B"
+  ],
+  "tickets": {
+    "T-42": "A"
+  },
+  "deadline": 25,
+  "events": [
+    {
+      "tick": 1,
+      "type": "scan",
+      "device": "A",
+      "scan_id": "a1",
+      "ticket": "T-42"
+    },
+    {
+      "tick": 2,
+      "type": "crash",
+      "device": "A"
+    },
+    {
+      "tick": 3,
+      "type": "restart",
+      "device": "A"
+    }
+  ],
+  "faults": [
+    {
+      "scan_id": "a1",
+      "attempt": 1,
+      "direction": "reply",
+      "action": "drop"
+    }
+  ]
+}

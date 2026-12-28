@@ -1,0 +1,16 @@
+/build*/
+/web/node_modules/
+/web/dist/
+/runs/
+/experiments/generated/
+/regression-export/
+/lab-data/
+/CMakeUserPresets.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.pem
+*.key
+.env
+.env.*

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "online",
+  "devices": [
+    "A",
+    "B"
+  ],
+  "tickets": {
+    "T-42": "A"
+  },
+  "deadline": 25,
+  "events": [
+    {
+      "tick": 10,
+      "type": "scan",
+      "device": "A",
+      "scan_id": "a1",
+      "ticket": "T-42"
+    },
+    {
+      "tick": 20,
+      "type": "scan",
+      "device": "B",
+      "scan_id": "b1",
+      "ticket": "T-42"
+    }
+  ],
+  "faults": []
+}

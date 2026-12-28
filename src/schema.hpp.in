@@ -1,0 +1,2 @@
+#pragma once
+namespace lab { inline constexpr auto schema_sql = R"LABSQL(@SCHEMA_SQL@)LABSQL"; }

@@ -1,0 +1,356 @@
+/* Shared across organizer, gate, and replay workspaces. */
+:root {
+  color-scheme: light;
+  --paper: #f6f7f2;
+  --surface: #fff;
+  --ink: #171d18;
+  --subtle: #586156;
+  --line: #d5d9cf;
+  --soft: #e9ece4;
+  --acid: #d2ff65;
+  --forest: #214c35;
+  --blue: #243fa4;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sans: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --display: "Arial", "Helvetica Neue", sans-serif;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/1.52 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #3457c9;
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--acid);
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+}
+h1 {
+  margin-bottom: 17px;
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.063em;
+  overflow-wrap: anywhere;
+}
+h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+p {
+  color: var(--subtle);
+}
+.mast {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.mast-inner {
+  max-width: 1560px;
+  min-height: 76px;
+  padding: 12px clamp(18px, 4vw, 70px);
+  margin: 0 auto;
+  display: flex;
+  gap: clamp(14px, 2.7vw, 48px);
+  align-items: center;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark strong {
+  font: 750 23px/0.95 var(--display);
+  letter-spacing: -0.075em;
+}
+.wordmark .product {
+  border-left: 1px solid #aeb7a9;
+  padding-left: 12px;
+  margin-left: 3px;
+  color: #505b50;
+  font-weight: 550;
+  font-size: 14px;
+}
+.mark {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  background: var(--acid);
+  border-radius: 8px;
+}
+.mark i {
+  display: block;
+  width: 4px;
+  height: 16px;
+  transform: skew(-16deg);
+  border-radius: 1px;
+  background: #1d2d1a;
+}
+.mark i:nth-child(2) {
+  height: 23px;
+}
+.mast-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.network-state {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #415442;
+  font: 600 12px var(--mono);
+}
+.network-state i,
+.status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38834a;
+}
+.network-state.disconnected i {
+  background: #ac6607;
+}
+.top-link,
+.main-nav :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.top-link {
+  border: 1px solid var(--line);
+}
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.main-nav [aria-current="page"],
+.main-nav :is(a, button):hover,
+.top-link:hover {
+  background: var(--soft);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #546154;
+  margin-bottom: 14px;
+  font: 650 11px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.short-rule {
+  width: 22px;
+  height: 3px;
+  background: var(--forest);
+}
+.panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+input:not([type="range"]),
+select {
+  min-height: 45px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #adb5aa;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: white;
+}
+input::placeholder {
+  color: #70796d;
+}
+button,
+.button,
+.top-link {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 12px;
+  word-break: normal;
+}
+thead th {
+  background: #f2f4ed;
+  color: #515b50;
+  font: 650 11px/1.4 var(--mono);
+}
+.glyph {
+  display: inline-grid;
+  flex: 0 0 auto;
+  height: 42px;
+  width: 42px;
+  border-radius: 9px;
+  background: var(--soft);
+  place-items: center;
+}
+.glyph i {
+  position: relative;
+  display: block;
+  width: 19px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+.glyph-scan i {
+  height: 17px;
+  background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 5px
+    )
+    center / 11px 7px no-repeat;
+}
+.glyph-ticket i {
+  transform: rotate(-12deg);
+}
+.glyph-ticket i::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  inset-block: 0;
+  border-left: 1px dashed currentColor;
+}
+.glyph-workspace i::after {
+  content: "";
+  display: block;
+  height: 3px;
+  border-bottom: 1px solid currentColor;
+}
+.glyph-check i {
+  width: 17px;
+  height: 9px;
+  border: 0;
+  border-bottom: 3px solid;
+  border-left: 3px solid;
+  border-radius: 0;
+  transform: translateY(-2px) rotate(-45deg);
+}
+@media (max-width: 930px) {
+  .mast-inner:has(.main-nav) {
+    flex-wrap: wrap;
+    gap: 5px 18px;
+  }
+  .main-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .mast-inner {
+    min-height: 62px;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .wordmark {
+    gap: 6px;
+  }
+  .wordmark strong {
+    font-size: 20px;
+  }
+  .wordmark .product {
+    font-size: 12px;
+    padding-left: 8px;
+    margin-left: 2px;
+  }
+  .mark {
+    width: 30px;
+    height: 30px;
+  }
+  .mast-tools {
+    gap: 6px;
+  }
+  .top-link,
+  .main-nav :is(a, button) {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .network-state {
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+@media (max-width: 450px) {
+  .mast-inner:has(.network-state + .top-link) .wordmark .product {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
